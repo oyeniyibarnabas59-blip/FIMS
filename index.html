@@ -193,7 +193,8 @@
     const message = document.getElementById("message");
 
     form.addEventListener("submit", async (event) => {
-      event.preventDefault();
+            event.preventDefault();
+      alert("Login button is responding!");
 
       button.disabled = true;
       button.textContent = "Signing in...";
