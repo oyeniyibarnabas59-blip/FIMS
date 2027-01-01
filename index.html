@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <title>FIMS | Administrator Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f5f8;
+      color: #172b3a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-card {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 35px 28px;
+      border-radius: 16px;
+      box-shadow: 0 8px 35px rgba(0,0,0,0.08);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      width: 65px;
+      height: 65px;
+      background: #102b46;
+      color: #e5bd68;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto auto 15px;
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 27px;
+      color: #102b46;
+      letter-spacing: 2px;
+    }
+
+    .tagline {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .intro {
+      color: #718096;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d7dee5;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #1c527d;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #102b46;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    .notice {
+      margin-top: 22px;
+      padding: 12px;
+      background: #f2f5f8;
+      border-radius: 8px;
+      color: #607080;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 11px;
+      color: #8995a1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="login-card">
+
+    <div class="brand">
+      <div class="logo">F</div>
+      <h1>FIMS</h1>
+      <p class="tagline">
+        Fellowship Information Management System
+      </p>
+    </div>
+
+    <h2>Administrator Login</h2>
+
+    <p class="intro">
+      Sign in to access your organisation's administrative workspace.
+      Only authorised administrators can access FIMS.
+    </p>
+
+    <form id="loginForm">
+
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter your email address"
+        required
+      >
+
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter your password"
+        required
+      >
+
+      <button type="submit" id="loginButton">
+        Sign In
+      </button>
+
+    </form>
+
+    <div class="notice">
+      Secure administrative access.
+      Your organisation's records are protected.
+    </div>
+
+    <footer>
+      FIMS © 2027. All rights reserved.
+    </footer>
+
+  </main>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("Login connection is not configured yet. Please check back after setup.");
+    });
+  </script>
+
+</body>
+</html>
