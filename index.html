@@ -1,37 +1,33 @@
 
+        
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102b46">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FIMS | Administrator Login</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f2f5f8;
-      color: #172b3a;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      margin: 0;
       padding: 20px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #f2f5f8;
+      font-family: Arial, sans-serif;
+      color: #172b3a;
     }
 
-    .login-card {
+    .card {
       background: white;
       width: 100%;
       max-width: 420px;
-      padding: 35px 28px;
+      padding: 32px 26px;
       border-radius: 16px;
-      box-shadow: 0 8px 35px rgba(0,0,0,0.08);
+      box-shadow: 0 8px 35px #00000012;
     }
 
     .brand {
@@ -40,48 +36,34 @@
     }
 
     .logo {
-      width: 65px;
-      height: 65px;
       background: #102b46;
       color: #e5bd68;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      margin: auto auto 14px;
       border-radius: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: auto auto 15px;
-      font-size: 27px;
+      font-size: 28px;
       font-weight: bold;
     }
 
     h1 {
-      font-size: 27px;
       color: #102b46;
       letter-spacing: 2px;
     }
 
-    .tagline {
-      font-size: 12px;
+    .tagline, .intro {
       color: #718096;
-      margin-top: 8px;
-    }
-
-    h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-
-    .intro {
-      color: #718096;
-      font-size: 13px;
       line-height: 1.6;
-      margin-bottom: 25px;
     }
+
+    h2 { font-size: 21px; }
 
     label {
       display: block;
-      font-size: 13px;
       font-weight: bold;
-      margin-bottom: 8px;
+      margin: 18px 0 8px;
     }
 
     input {
@@ -89,54 +71,54 @@
       padding: 14px;
       border: 1px solid #d7dee5;
       border-radius: 8px;
-      margin-bottom: 20px;
       font-size: 15px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #1c527d;
     }
 
     button {
       width: 100%;
       padding: 15px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 8px;
       background: #102b46;
       color: white;
-      border: none;
-      border-radius: 8px;
       font-size: 15px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    button:disabled {
-      opacity: 0.6;
+    button:disabled { opacity: .6; }
+
+    #message {
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .notice {
       margin-top: 22px;
-      padding: 12px;
+      padding: 13px;
       background: #f2f5f8;
       border-radius: 8px;
       color: #607080;
+      text-align: center;
       font-size: 12px;
       line-height: 1.6;
-      text-align: center;
     }
 
     footer {
       text-align: center;
       margin-top: 25px;
-      font-size: 11px;
       color: #8995a1;
+      font-size: 12px;
     }
   </style>
 </head>
 
 <body>
 
-  <main class="login-card">
+  <main class="card">
 
     <div class="brand">
       <div class="logo">F</div>
@@ -157,25 +139,29 @@
 
       <label for="email">Email Address</label>
       <input
-        type="email"
         id="email"
-        placeholder="Enter your email address"
+        type="email"
         required
+        placeholder="Enter your email address"
+        autocomplete="username"
       >
 
       <label for="password">Password</label>
       <input
-        type="password"
         id="password"
-        placeholder="Enter your password"
+        type="password"
         required
+        placeholder="Enter your password"
+        autocomplete="current-password"
       >
 
-      <button type="submit" id="loginButton">
+      <button id="loginButton" type="submit">
         Sign In
       </button>
 
     </form>
+
+    <p id="message" role="status"></p>
 
     <div class="notice">
       Secure administrative access.
@@ -188,10 +174,71 @@
 
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    document.getElementById("loginForm").addEventListener("submit", function(event) {
+    const SUPABASE_URL =
+      "https://luvpkkalqocxnvccruwh.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_0izFHzvXaK4guJDeGokU4g_UocbAYeP";
+
+    const supabase = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      alert("Login connection is not configured yet. Please check back after setup.");
+
+      button.disabled = true;
+      button.textContent = "Signing in...";
+      message.textContent = "";
+
+      try {
+        const { data, error } =
+          await supabase.auth.signInWithPassword({
+            email: document.getElementById("email").value.trim(),
+            password: document.getElementById("password").value
+          });
+
+        if (error) throw error;
+
+        const { data: admin, error: adminError } =
+          await supabase
+            .from("platform_admins")
+            .select("role")
+            .eq("user_id", data.user.id)
+            .maybeSingle();
+
+        if (adminError) throw adminError;
+
+        if (!admin || admin.role !== "super_admin") {
+          await supabase.auth.signOut();
+          throw new Error(
+            "This account is not authorised as a FIMS Super Administrator."
+          );
+        }
+
+        message.textContent =
+          "Login successful! Your Super Administrator identity is verified. The dashboard is not yet available.";
+
+        message.style.color = "green";
+        button.textContent = "Verified";
+
+      } catch (error) {
+
+        message.textContent =
+          error.message || "Unable to sign in. Please try again.";
+
+        message.style.color = "crimson";
+        button.disabled = false;
+        button.textContent = "Sign In";
+      }
     });
   </script>
 
