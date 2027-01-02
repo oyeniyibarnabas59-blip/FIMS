@@ -366,7 +366,9 @@ body {
       <h2>Administration</h2>
 
       <div class="dashboard-menu">
-        <button>Membership Management</button>
+        <button id="openMembersButton" type="button">
+  Membership Management
+</button>
         <button>Membership Applications</button>
         <button>Meetings and Attendance</button>
         <button>Events and Programmes</button>
@@ -376,6 +378,30 @@ body {
         <button>Audit Logs</button>
         <button>Organisation Settings</button>
       </div>
+      <section id="membersSection"
+  style="display:none; margin-top:30px;">
+
+  <h2>Membership Management</h2>
+
+  <input
+    id="memberSearch"
+    type="search"
+    placeholder="Search by name or FIMS ID"
+  >
+
+  <select id="memberStatus"
+    style="width:100%; padding:12px; margin-top:12px;">
+    <option value="all">All Members</option>
+    <option value="active">Active</option>
+    <option value="alumni">Alumni</option>
+    <option value="former">Former</option>
+  </select>
+
+  <p id="memberMessage">Loading membership records...</p>
+
+  <div id="membersList"></div>
+
+</section>
     </main>
   `;
 
