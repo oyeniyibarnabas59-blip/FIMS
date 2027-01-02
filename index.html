@@ -369,7 +369,9 @@ body {
         <button id="openMembersButton" type="button">
   Membership Management
 </button>
-        <button>Membership Applications</button>
+        <button id="openApplicationsButton" type="button">
+  Membership Applications
+</button>
         <button>Meetings and Attendance</button>
         <button>Events and Programmes</button>
         <button>Announcements</button>
@@ -400,6 +402,66 @@ body {
   <p id="memberMessage">Loading membership records...</p>
 
   <div id="membersList"></div>
+
+</section>
+<section id="applicationsSection"
+  style="display:none; margin-top:30px;">
+
+  <h2>Membership Applications</h2>
+
+  <input
+    id="applicationSearch"
+    type="search"
+    placeholder="Search applicant by name"
+    style="width:100%; padding:12px;"
+  >
+
+  <select id="applicationStatus"
+    style="width:100%; padding:12px; margin-top:12px;">
+
+    <option value="all">All Applications</option>
+    <option value="pending">Pending Approval</option>
+    <option value="returned_for_correction">Returned for Correction</option>
+    <option value="approved">Approved</option>
+    <option value="rejected">Rejected</option>
+
+  </select>
+
+  <p id="applicationMessage">
+    Applications will appear here.
+  </p>
+
+  <div id="applicationsList"></div>
+
+</section>
+<section id="applicationsSection"
+  style="display:none; margin-top:30px;">
+
+  <h2>Membership Applications</h2>
+
+  <input
+    id="applicationSearch"
+    type="search"
+    placeholder="Search applicant by name"
+    style="width:100%; padding:12px;"
+  >
+
+  <select id="applicationStatus"
+    style="width:100%; padding:12px; margin-top:12px;">
+
+    <option value="all">All Applications</option>
+    <option value="pending">Pending Approval</option>
+    <option value="returned_for_correction">Returned for Correction</option>
+    <option value="approved">Approved</option>
+    <option value="rejected">Rejected</option>
+
+  </select>
+
+  <p id="applicationMessage">
+    Applications will appear here.
+  </p>
+
+  <div id="applicationsList"></div>
 
 </section>
     </main>
