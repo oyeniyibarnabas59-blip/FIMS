@@ -433,35 +433,7 @@ body {
 
   <div id="applicationsList"></div>
 
-</section>
-<section id="applicationsSection"
-  style="display:none; margin-top:30px;">
 
-  <h2>Membership Applications</h2>
-
-  <input
-    id="applicationSearch"
-    type="search"
-    placeholder="Search applicant by name"
-    style="width:100%; padding:12px;"
-  >
-
-  <select id="applicationStatus"
-    style="width:100%; padding:12px; margin-top:12px;">
-
-    <option value="all">All Applications</option>
-    <option value="pending">Pending Approval</option>
-    <option value="returned_for_correction">Returned for Correction</option>
-    <option value="approved">Approved</option>
-    <option value="rejected">Rejected</option>
-
-  </select>
-
-  <p id="applicationMessage">
-    Applications will appear here.
-  </p>
-
-  <div id="applicationsList"></div>
 
 </section>
     </main>
@@ -621,6 +593,141 @@ body {
 
   memberSearch.addEventListener("input", displayMembers);
   memberStatus.addEventListener("change", displayMembers);
+
+  // MEMBERSHIP APPLICATIONS
+
+  const applicationsButton =
+    document.getElementById("openApplicationsButton");
+
+  const applicationsSection =
+    document.getElementById("applicationsSection");
+
+  const applicationMessage =
+    document.getElementById("applicationMessage");
+
+  const applicationsList =
+    document.getElementById("applicationsList");
+
+  const applicationSearch =
+    document.getElementById("applicationSearch");
+
+  const applicationStatus =
+    document.getElementById("applicationStatus");
+
+  let allApplications = [];
+
+  applicationsButton.addEventListener("click", async function () {
+
+    applicationsSection.style.display = "block";
+    applicationsSection.scrollIntoView({ behavior: "smooth" });
+
+    applicationMessage.textContent = "Loading applications...";
+    applicationsList.innerHTML = "";
+
+    try {
+      const { data: userData, error: userError } =
+        await supabaseClient.auth.getUser();
+
+      if (userError) throw userError;
+
+      const { data: membership, error: membershipError } =
+        await supabaseClient
+          .from("organisation_memberships")
+          .select("organisation_id")
+          .eq("user_id", userData.user.id)
+          .eq("status", "active")
+          .maybeSingle();
+
+      if (membershipError) throw membershipError;
+      if (!membership) throw new Error("No active organisation found.");
+
+      const { data, error } = await supabaseClient
+        .from("membership_applications")
+        .select(
+          "id, full_name, email, academic_level, application_status, created_at"
+        )
+        .eq("organisation_id", membership.organisation_id)
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      allApplications = data || [];
+      displayApplications();
+
+    } catch (error) {
+      applicationMessage.textContent =
+        "Unable to load applications: " + error.message;
+      applicationMessage.style.color = "crimson";
+    }
+  });
+
+  function displayApplications() {
+
+    const search =
+      applicationSearch.value.trim().toLowerCase();
+
+    const status = applicationStatus.value;
+
+    const filtered = allApplications.filter(function (app) {
+
+      const matchesSearch =
+        (app.full_name || "").toLowerCase().includes(search) ||
+        (app.email || "").toLowerCase().includes(search);
+
+      const matchesStatus =
+        status === "all" || app.application_status === status;
+
+      return matchesSearch && matchesStatus;
+    });
+
+    applicationMessage.textContent =
+      filtered.length + " application(s) found.";
+
+    applicationMessage.style.color = "#607080";
+    applicationsList.innerHTML = "";
+
+    if (filtered.length === 0) {
+      applicationsList.textContent =
+        "No matching applications found.";
+      return;
+    }
+
+    filtered.forEach(function (app) {
+
+      const card = document.createElement("div");
+
+      card.style.cssText =
+        "background:white;padding:16px;margin:12px 0;" +
+        "border-radius:10px;box-shadow:0 2px 8px #00000010;";
+
+      const name = document.createElement("h3");
+      name.textContent = app.full_name || "Unnamed applicant";
+
+      const email = document.createElement("p");
+      email.textContent = "Email: " + (app.email || "Not provided");
+
+      const level = document.createElement("p");
+      level.textContent =
+        "Academic level: " + (app.academic_level || "Not specified");
+
+      const appStatus = document.createElement("p");
+      appStatus.textContent =
+        "Status: " + (app.application_status || "Not specified");
+
+      const date = document.createElement("p");
+      date.textContent =
+        "Submitted: " +
+        (app.created_at
+          ? new Date(app.created_at).toLocaleDateString()
+          : "Unknown");
+
+      card.append(name, email, level, appStatus, date);
+      applicationsList.appendChild(card);
+    });
+  }
+
+  applicationSearch.addEventListener("input", displayApplications);
+  applicationStatus.addEventListener("change", displayApplications);
 
 }
 
