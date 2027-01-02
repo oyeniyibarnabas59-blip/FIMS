@@ -3,247 +3,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FIMS | Administrator Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIMS | Administrator Login</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    body {
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: #f2f5f8;
-      font-family: Arial, sans-serif;
-      color: #172b3a;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f5f8;
+  font-family: Arial, sans-serif;
+  color: #172b3a;
+}
 
-    .card {
-      background: white;
-      width: 100%;
-      max-width: 420px;
-      padding: 32px 26px;
-      border-radius: 16px;
-      box-shadow: 0 8px 35px #00000012;
-    }
+.card {
+  background: white;
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 35px #00000015;
+}
 
-    .brand {
-      text-align: center;
-      margin-bottom: 30px;
-    }
+.brand {
+  text-align: center;
+  margin-bottom: 25px;
+}
 
-    .logo {
-      background: #102b46;
-      color: #e5bd68;
-      width: 62px;
-      height: 62px;
-      display: grid;
-      place-items: center;
-      margin: auto auto 14px;
-      border-radius: 15px;
-      font-size: 28px;
-      font-weight: bold;
-    }
+.logo {
+  width: 60px;
+  height: 60px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  background: #102b46;
+  color: #e5bd68;
+  border-radius: 14px;
+  font-size: 28px;
+  font-weight: bold;
+}
 
-    h1 {
-      color: #102b46;
-      letter-spacing: 2px;
-    }
+h1 {
+  color: #102b46;
+  letter-spacing: 2px;
+}
 
-    .tagline, .intro {
-      color: #718096;
-      line-height: 1.6;
-    }
+.tagline, .intro {
+  color: #718096;
+  line-height: 1.6;
+}
 
-    h2 { font-size: 21px; }
+h2 {
+  font-size: 21px;
+}
 
-    label {
-      display: block;
-      font-weight: bold;
-      margin: 18px 0 8px;
-    }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 18px 0 8px;
+}
 
-    input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid #d7dee5;
-      border-radius: 8px;
-      font-size: 15px;
-    }
+input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d7dee5;
+  border-radius: 8px;
+  font-size: 15px;
+}
 
-    button {
-      width: 100%;
-      padding: 15px;
-      margin-top: 22px;
-      border: 0;
-      border-radius: 8px;
-      background: #102b46;
-      color: white;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+input:focus {
+  outline: 2px solid #9bbbd8;
+}
 
-    button:disabled { opacity: .6; }
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 8px;
+  background: #102b46;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    #message {
-      margin-top: 18px;
-      font-size: 14px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
-    .notice {
-      margin-top: 22px;
-      padding: 13px;
-      background: #f2f5f8;
-      border-radius: 8px;
-      color: #607080;
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.6;
-    }
+#message {
+  margin-top: 17px;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 
-    footer {
-      text-align: center;
-      margin-top: 25px;
-      color: #8995a1;
-      font-size: 12px;
-    }
-  </style>
+.notice {
+  margin-top: 22px;
+  padding: 13px;
+  background: #f2f5f8;
+  border-radius: 8px;
+  color: #607080;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  margin-top: 25px;
+  color: #8995a1;
+  font-size: 12px;
+}
+</style>
 </head>
 
 <body>
 
-  <main class="card">
+<main class="card">
 
-    <div class="brand">
-      <div class="logo">F</div>
-      <h1>FIMS</h1>
-      <p class="tagline">
-        Fellowship Information Management System
-      </p>
-    </div>
-
-    <h2>Administrator Login</h2>
-
-    <p class="intro">
-      Sign in to access your organisation's administrative workspace.
-      Only authorised administrators can access FIMS.
+  <div class="brand">
+    <div class="logo">F</div>
+    <h1>FIMS</h1>
+    <p class="tagline">
+      Fellowship Information Management System
     </p>
+  </div>
 
-    <form id="loginForm">
+  <h2>Administrator Login</h2>
 
-      <label for="email">Email Address</label>
-      <input
-        id="email"
-        type="email"
-        required
-        placeholder="Enter your email address"
-        autocomplete="username"
-      >
+  <p class="intro">
+    Sign in to access your organisation's administrative workspace.
+    Only authorised administrators can access FIMS.
+  </p>
 
-      <label for="password">Password</label>
-      <input
-        id="password"
-        type="password"
-        required
-        placeholder="Enter your password"
-        autocomplete="current-password"
-      >
+  <form id="loginForm">
 
-      <button id="loginButton" type="submit">
-        Sign In
-      </button>
+    <label for="email">Email Address</label>
+    <input
+      id="email"
+      type="email"
+      placeholder="Enter your email address"
+      autocomplete="username"
+      required
+    >
 
-    </form>
+    <label for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      placeholder="Enter your password"
+      autocomplete="current-password"
+      required
+    >
 
-    <p id="message" role="status"></p>
+    <button id="loginButton" type="submit">
+      Sign In
+    </button>
 
-    <div class="notice">
-      Secure administrative access.
-      Your organisation's records are protected.
-    </div>
+  </form>
 
-    <footer>
-      FIMS © 2027. All rights reserved.
-    </footer>
+  <p id="message" role="status" aria-live="polite"></p>
 
-  </main>
+  <div class="notice">
+    Secure administrative access.
+    Your organisation's records are protected.
+  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <footer>
+    FIMS © 2027. All rights reserved.
+  </footer>
 
-  <script>
-          alert("FIMS script has started!");
-    const SUPABASE_URL =
-      "https://luvpkkalqocxnvccruwh.supabase.co";
+</main>
 
-    const SUPABASE_KEY =
-      "sb_publishable_0izFHzvXaK4guJDeGokU4g_UocbAYeP";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 
-    const supabase = window.supabase.createClient(
+<script>
+(function () {
+
+  const form = document.getElementById("loginForm");
+  const button = document.getElementById("loginButton");
+  const message = document.getElementById("message");
+
+  const SUPABASE_URL =
+    "https://luvpkkalqocxnvccruwh.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_0izFHzvXaK4guJDeGokU4g_UocbAYeP";
+
+  let supabaseClient = null;
+
+  function showMessage(text, color) {
+    message.textContent = text;
+    message.style.color = color;
+  }
+
+  if (!window.supabase || !window.supabase.createClient) {
+    showMessage(
+      "Unable to load the authentication service. Check your internet connection and refresh.",
+      "crimson"
+    );
+    button.disabled = true;
+    return;
+  }
+
+  try {
+    supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_KEY
     );
-          alert("FIMS JavaScript is running!");
+  } catch (error) {
+    showMessage(
+      "Authentication setup failed. Please refresh the page.",
+      "crimson"
+    );
+    button.disabled = true;
+    return;
+  }
 
-    const form = document.getElementById("loginForm");
-    const button = document.getElementById("loginButton");
-    const message = document.getElementById("message");
+  form.addEventListener("submit", async function (event) {
 
-    form.addEventListener("submit", async (event) => {
-            event.preventDefault();
-      alert("Login button is responding!");
+    event.preventDefault();
 
-      button.disabled = true;
-      button.textContent = "Signing in...";
-      message.textContent = "";
+    if (button.disabled) return;
 
-      try {
-        const { data, error } =
-          await supabase.auth.signInWithPassword({
-            email: document.getElementById("email").value.trim(),
-            password: document.getElementById("password").value
-          });
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-        if (error) throw error;
+    button.disabled = true;
+    button.textContent = "Signing in...";
 
-        const { data: admin, error: adminError } =
-          await supabase
-            .from("platform_admins")
-            .select("role")
-            .eq("user_id", data.user.id)
-            .maybeSingle();
+    showMessage("Checking your login details...", "#607080");
 
-        if (adminError) throw adminError;
+    try {
 
-        if (!admin || admin.role !== "super_admin") {
-          await supabase.auth.signOut();
-          throw new Error(
-            "This account is not authorised as a FIMS Super Administrator."
-          );
-        }
+      const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
 
-        message.textContent =
-          "Login successful! Your Super Administrator identity is verified. The dashboard is not yet available.";
-
-        message.style.color = "green";
-        button.textContent = "Verified";
-
-      } catch (error) {
-
-        message.textContent =
-          error.message || "Unable to sign in. Please try again.";
-
-        message.style.color = "crimson";
-        button.disabled = false;
-        button.textContent = "Sign In";
+      if (error) {
+        throw error;
       }
-    });
-  </script>
+
+      if (!data.user) {
+        throw new Error("Login could not be verified.");
+      }
+
+      showMessage(
+        "Login successful. Verifying administrator access...",
+        "#256b45"
+      );
+
+      const { data: admin, error: adminError } =
+        await supabaseClient
+          .from("platform_admins")
+          .select("role")
+          .eq("user_id", data.user.id)
+          .maybeSingle();
+
+      if (adminError) {
+        throw adminError;
+      }
+
+      if (!admin || admin.role !== "super_admin") {
+
+        await supabaseClient.auth.signOut();
+
+        throw new Error(
+          "This account is not authorised as a FIMS Super Administrator."
+        );
+      }
+
+      showMessage(
+        "Your Super Administrator identity has been verified. Dashboard development is still in progress.",
+        "#256b45"
+      );
+
+      button.textContent = "Verified";
+
+    } catch (error) {
+
+      showMessage(
+        error.message || "Login failed. Please try again.",
+        "crimson"
+      );
+
+      button.disabled = false;
+      button.textContent = "Sign In";
+
+    }
+
+  });
+
+})();
+</script>
 
 </body>
 </html>
+
+
+    
+  
