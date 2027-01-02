@@ -408,6 +408,7 @@ body {
   document.getElementById("adminEmail").textContent =
     "Signed in as: " + email;
 
+  
   document.getElementById("logoutButton").addEventListener(
     "click",
     async function () {
@@ -416,7 +417,151 @@ body {
     }
   );
 
+  // MEMBERSHIP MANAGEMENT
+
+  const membersButton =
+    document.getElementById("openMembersButton");
+
+  const membersSection =
+    document.getElementById("membersSection");
+
+  const memberMessage =
+    document.getElementById("memberMessage");
+
+  const membersList =
+    document.getElementById("membersList");
+
+  const memberSearch =
+    document.getElementById("memberSearch");
+
+  const memberStatus =
+    document.getElementById("memberStatus");
+
+  let allMembers = [];
+
+  membersButton.addEventListener("click", async function () {
+
+    membersSection.style.display = "block";
+    membersSection.scrollIntoView({ behavior: "smooth" });
+
+    memberMessage.textContent = "Loading members...";
+    membersList.innerHTML = "";
+
+    try {
+
+      // Identify the organisation of this administrator.
+
+      const { data: membership, error: membershipError } =
+        await supabaseClient
+          .from("organisation_memberships")
+          .select("organisation_id")
+          .eq("user_id", (await supabaseClient.auth.getUser()).data.user.id)
+          .eq("status", "active")
+          .maybeSingle();
+
+      if (membershipError) throw membershipError;
+
+      if (!membership) {
+        throw new Error("No active organisation membership was found.");
+      }
+
+      // Retrieve only the fields needed for the directory.
+
+      const { data: members, error: membersError } =
+        await supabaseClient
+          .from("members")
+          .select(
+            "id, fims_id, full_name, academic_level, fellowship_unit, membership_status"
+          )
+          .eq("organisation_id", membership.organisation_id)
+          .order("full_name", { ascending: true });
+
+      if (membersError) throw membersError;
+
+      allMembers = members || [];
+
+      displayMembers();
+
+    } catch (error) {
+
+      memberMessage.textContent =
+        "Unable to load members: " + error.message;
+
+      memberMessage.style.color = "crimson";
+
+    }
+
+  });
+
+  function displayMembers() {
+
+    const search = memberSearch.value.trim().toLowerCase();
+    const status = memberStatus.value;
+
+    const filtered = allMembers.filter(function (member) {
+
+      const matchesSearch =
+        (member.full_name || "").toLowerCase().includes(search) ||
+        (member.fims_id || "").toLowerCase().includes(search);
+
+      const matchesStatus =
+        status === "all" ||
+        (member.membership_status || "").toLowerCase() === status;
+
+      return matchesSearch && matchesStatus;
+
+    });
+
+    memberMessage.style.color = "#607080";
+
+    memberMessage.textContent =
+      filtered.length + " member(s) found.";
+
+    membersList.innerHTML = "";
+
+    if (filtered.length === 0) {
+      membersList.textContent = "No matching membership records found.";
+      return;
+    }
+
+    filtered.forEach(function (member) {
+
+      const card = document.createElement("div");
+
+      card.style.cssText =
+        "background:white;padding:16px;margin:12px 0;" +
+        "border-radius:10px;box-shadow:0 2px 8px #00000010;";
+
+      const name = document.createElement("h3");
+      name.textContent = member.full_name || "Unnamed member";
+
+      const id = document.createElement("p");
+      id.textContent = "FIMS ID: " + (member.fims_id || "Not assigned");
+
+      const level = document.createElement("p");
+      level.textContent =
+        "Academic level: " + (member.academic_level || "Not specified");
+
+      const unit = document.createElement("p");
+      unit.textContent =
+        "Unit: " + (member.fellowship_unit || "Not specified");
+
+      const memberStatusText = document.createElement("p");
+      memberStatusText.textContent =
+        "Status: " + (member.membership_status || "Not specified");
+
+      card.append(name, id, level, unit, memberStatusText);
+      membersList.appendChild(card);
+
+    });
+
+  }
+
+  memberSearch.addEventListener("input", displayMembers);
+  memberStatus.addEventListener("change", displayMembers);
+
 }
+
 
   form.addEventListener("submit", async function (event) {
 
