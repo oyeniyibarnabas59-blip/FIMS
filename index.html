@@ -235,12 +235,29 @@ function showDashboard(email) {
 
   document.body.innerHTML = `
     <style>
-      body {
-        margin: 0;
-        background: #f2f5f8;
-        font-family: Arial, sans-serif;
-        color: #172b3a;
-      }
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: block;
+  background: #f2f5f8;
+  font-family: Arial, sans-serif;
+  color: #172b3a;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.dashboard-header {
+  width: 100%;
+  padding: 24px;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
 
       .dashboard-header {
         background: #102b46;
