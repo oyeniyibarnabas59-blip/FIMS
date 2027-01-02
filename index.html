@@ -398,7 +398,7 @@ function showDashboard(email) {
       if (!data.user) {
         throw new Error("Login could not be verified.");
       }
-            showDashboard(data.user.email);
+            
 
       showMessage(
         "Login successful. Verifying administrator access...",
@@ -424,7 +424,7 @@ function showDashboard(email) {
           "This account is not authorised as a FIMS Super Administrator."
         );
       }
-
+showDashboard(data.user.email);
       
 
 
